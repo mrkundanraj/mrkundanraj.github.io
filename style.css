@@ -191,3 +191,19 @@ z-index:1000;
 .floating-whatsapp:hover{
 transform:scale(1.1);
 }
+/* ANIMATIONS */
+.hero{background:linear-gradient(120deg,#0f2027,#203a43,#2c5364,#1b6f8f);background-size:300% 300%;animation:gradientMove 10s ease infinite}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.cursor{animation:blink 0.8s infinite;color:#00cfe8}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.skills span{transition:transform .3s ease,background .3s ease,color .3s ease}
+.skills span:hover{transform:translateY(-5px) scale(1.06);background:#0f2027;color:white}
+.btn{transition:transform .3s ease,box-shadow .3s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,207,232,.45)}
+.about-img img{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:#00cfe8;transition:width .3s ease}
+nav a:hover::after{width:100%}
