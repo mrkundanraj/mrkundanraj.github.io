@@ -32,7 +32,7 @@
 <div>
 <h3>Hello 👋</h3>
 <h1>Kundan Kumar</h1>
-<h2>Aspiring Data Analyst | Data Quality Intern @ MindForce Research</h2>
+<h2><span id="typing"></span><span class="cursor">|</span></h2>
 <p>Skilled in Excel, Power BI, SQL & Python. I build dashboards and data-driven solutions.</p>
 <p class="open">Open to Full-Time Data Analyst Roles in Delhi | Immediately Available</p>
 
@@ -154,6 +154,16 @@ class="floating-whatsapp" target="_blank">
 <p>© 2026 Kundan Kumar | Delhi, India</p>
 </footer>
 
+<script>
+const roles=["Aspiring Data Analyst","Data Quality Intern @ MindForce Research","Excel • SQL • Python • Power BI"];
+let ri=0,ci=0,del=false;const el=document.getElementById("typing");
+function type(){const word=roles[ri];el.textContent=word.slice(0,ci);
+if(!del){ci++;if(ci>word.length){del=true;setTimeout(type,1600);return;}}
+else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;}}
+setTimeout(type,del?35:75);}type();
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:0.15});
+document.querySelectorAll(".section,.card,.skills span").forEach(x=>{x.classList.add("reveal");obs.observe(x);});
+</script>
 </body>
 
 </html>
